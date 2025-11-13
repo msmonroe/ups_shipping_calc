@@ -1,0 +1,41 @@
+# Build results
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Rider/JetBrains
+.idea/
+*.sln.iml
+
+# OS artifacts
+Thumbs.db
+.DS_Store
+
+# Dotnet tooling
+*.userprefs
+*.lock.json
+project.lock.json
+project.fragment.lock.json
+
+# Logs / Diagnostics
+*.log
+TestResults/
+
+# Generated files
+*.generated.cs
+*.g.cs
+
+# Coverage
+coverage/
+*.lcov
+
+# Secrets (ensure real secrets are externalized)
+secrets.json
+*.secret
+
+# Other
+launchSettings.json

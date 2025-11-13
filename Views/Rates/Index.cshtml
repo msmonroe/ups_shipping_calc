@@ -1,0 +1,193 @@
+@using System.Linq
+@model ups_shipping_calc.Models.RateRequestViewModel
+@{
+    ViewData["Title"] = "UPS Shipping Rates";
+    var accountNumber = ViewData["AccountNumber"] as string;
+}
+
+<h1 class="mb-3">UPS Shipping Rate Calculator</h1>
+
+@if (!string.IsNullOrWhiteSpace(accountNumber))
+{
+    <div class="alert alert-info">Using UPS account <strong>@accountNumber</strong> for rate calculations.</div>
+}
+
+<partial name="_ValidationSummary" />
+
+<form asp-action="Index" method="post" class="row g-3">
+    <div class="col-12">
+        <h2 class="h5">Shipper Information</h2>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ShipperName" class="form-label"></label>
+        <input asp-for="ShipperName" class="form-control" />
+        <span asp-validation-for="ShipperName" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ShipperAddressLine1" class="form-label"></label>
+        <input asp-for="ShipperAddressLine1" class="form-control" />
+        <span asp-validation-for="ShipperAddressLine1" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ShipperAddressLine2" class="form-label"></label>
+        <input asp-for="ShipperAddressLine2" class="form-control" />
+        <span asp-validation-for="ShipperAddressLine2" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ShipperCity" class="form-label"></label>
+        <input asp-for="ShipperCity" class="form-control" />
+        <span asp-validation-for="ShipperCity" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ShipperStateProvince" class="form-label"></label>
+        <input asp-for="ShipperStateProvince" class="form-control" />
+        <span asp-validation-for="ShipperStateProvince" class="text-danger"></span>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="ShipperPostalCode" class="form-label"></label>
+        <input asp-for="ShipperPostalCode" class="form-control" />
+        <span asp-validation-for="ShipperPostalCode" class="text-danger"></span>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="ShipperCountryCode" class="form-label"></label>
+        <input asp-for="ShipperCountryCode" class="form-control" />
+        <span asp-validation-for="ShipperCountryCode" class="text-danger"></span>
+    </div>
+
+    <div class="col-12 mt-4">
+        <h2 class="h5">Destination Information</h2>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ShipToName" class="form-label"></label>
+        <input asp-for="ShipToName" class="form-control" />
+        <span asp-validation-for="ShipToName" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ShipToAddressLine1" class="form-label"></label>
+        <input asp-for="ShipToAddressLine1" class="form-control" />
+        <span asp-validation-for="ShipToAddressLine1" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ShipToAddressLine2" class="form-label"></label>
+        <input asp-for="ShipToAddressLine2" class="form-control" />
+        <span asp-validation-for="ShipToAddressLine2" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ShipToCity" class="form-label"></label>
+        <input asp-for="ShipToCity" class="form-control" />
+        <span asp-validation-for="ShipToCity" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ShipToStateProvince" class="form-label"></label>
+        <input asp-for="ShipToStateProvince" class="form-control" />
+        <span asp-validation-for="ShipToStateProvince" class="text-danger"></span>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="ShipToPostalCode" class="form-label"></label>
+        <input asp-for="ShipToPostalCode" class="form-control" />
+        <span asp-validation-for="ShipToPostalCode" class="text-danger"></span>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="ShipToCountryCode" class="form-label"></label>
+        <input asp-for="ShipToCountryCode" class="form-control" />
+        <span asp-validation-for="ShipToCountryCode" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <div class="form-check">
+            <input asp-for="ShipToResidential" class="form-check-input" />
+            <label asp-for="ShipToResidential" class="form-check-label"></label>
+        </div>
+    </div>
+
+    <div class="col-12 mt-4">
+        <h2 class="h5">Package Details</h2>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="PackageWeight" class="form-label"></label>
+        <input asp-for="PackageWeight" class="form-control" />
+        <span asp-validation-for="PackageWeight" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="WeightUnit" class="form-label"></label>
+        <select asp-for="WeightUnit" class="form-select" asp-items="ViewBag.WeightUnits"></select>
+        <span asp-validation-for="WeightUnit" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="ServiceCode" class="form-label"></label>
+        <select asp-for="ServiceCode" class="form-select" asp-items="ViewBag.ServiceOptions"></select>
+        <span asp-validation-for="ServiceCode" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="PackagingType" class="form-label"></label>
+        <select asp-for="PackagingType" class="form-select" asp-items="ViewBag.PackagingOptions"></select>
+        <span asp-validation-for="PackagingType" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Length" class="form-label"></label>
+        <input asp-for="Length" class="form-control" />
+        <span asp-validation-for="Length" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Width" class="form-label"></label>
+        <input asp-for="Width" class="form-control" />
+        <span asp-validation-for="Width" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Height" class="form-label"></label>
+        <input asp-for="Height" class="form-control" />
+        <span asp-validation-for="Height" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="DimensionUnit" class="form-label"></label>
+        <select asp-for="DimensionUnit" class="form-select" asp-items="ViewBag.DimensionUnits"></select>
+        <span asp-validation-for="DimensionUnit" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Calculate Rates</button>
+    </div>
+</form>
+
+@if (Model?.Quotes?.Any() == true)
+{
+    <div class="mt-5">
+        <h2 class="h5">Available Rates</h2>
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Service</th>
+                <th>Total Charge</th>
+                <th>Currency</th>
+                <th>Guaranteed Delivery</th>
+                <th>Notes</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var quote in Model.Quotes)
+            {
+                <tr>
+                    <td>@quote.ServiceDescription (@quote.ServiceCode)</td>
+                    <td>@quote.TotalCharge.ToString("C", System.Globalization.CultureInfo.CurrentCulture)</td>
+                    <td>@quote.CurrencyCode</td>
+                    <td>@quote.GuaranteedDelivery</td>
+                    <td>
+                        @if (quote.Warnings?.Any() == true)
+                        {
+                            <ul class="mb-0">
+                                @foreach (var warning in quote.Warnings)
+                                {
+                                    <li>@warning</li>
+                                }
+                            </ul>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

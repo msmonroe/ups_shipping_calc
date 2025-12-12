@@ -2,7 +2,21 @@
 
 ## Purpose
 
-The UPS Shipping Calculator is an ASP.NET Core MVC application that lets users estimate parcel shipping costs by calling the UPS Rating API. It combines a guided UI, service integration, and OpenTelemetry instrumentation so developers can prototype rate lookups, validate UPS connectivity, and observe request performance.
+The UPS Shipping Calculator is an ASP.NET Core MVC reference implementation that demonstrates a complete, end-to-end workflow for quoting parcel shipments via the UPS Rating API. Beyond simply surfacing numbers, it showcases how to blend a guided UI, resilient service layer, and production-ready observability so engineering teams can:
+
+- Prototype domestic or international rate lookups with realistic validation and error messaging.
+- Validate OAuth and Rating API connectivity using real UPS credentials or a deterministic fake provider.
+- Inspect distributed traces/metrics that capture every hop involved in fulfilling a quote.
+- Share a repeatable solution template for future line-of-business shipping tools.
+
+## Key Deliverables
+
+- **Interactive MVC experience** – `RatesController` + Razor views that walk users through shipper, recipient, and package data entry with validation hints.
+- **Hardened UPS integration layer** – `UpsRatingService` that obtains OAuth tokens, calls the Rating API, parses responses, and raises actionable domain exceptions.
+- **Configurable fake service** – `FakeUpsRatingService` enabling offline demos, local development without UPS credentials, and unit-test determinism.
+- **Instrumentation starter kit** – OpenTelemetry tracing/metrics wired through controllers, HTTP clients, and UPS-specific spans for rapid troubleshooting.
+- **Automated regression tests** – xUnit suite with stubbed `HttpClient` handlers covering success/failure flows and guarding against regressions.
+- **Developer-ready configuration** – `UpsOptions` + appsettings naming, environment guidance, and examples for safe secret management.
 
 ## High-Level Features
 
